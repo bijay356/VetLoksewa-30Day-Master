@@ -1,0 +1,263 @@
+<!-- =========================================================
+     Veterinary Loksewa 30-Day Master — Portfolio Card + App Viewer
+     Paste this into Blogger (HTML View) or your Portfolio HTML!
+     ========================================================= -->
+<style>
+  #vet-tool-card {
+    max-width: 420px;
+    margin: 18px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5e7f3;
+    box-shadow: 0 12px 32px rgba(29, 26, 75, 0.12);
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    color: #0f172a;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  #vet-tool-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(109, 40, 217, 0.18);
+  }
+  #vet-tool-card .vtc-hero {
+    padding: 22px 20px 18px;
+    background: linear-gradient(135deg, #1d1a4b 0%, #4c1d95 55%, #6d28d9 100%);
+    color: #ffffff;
+    position: relative;
+  }
+  #vet-tool-card .vtc-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  #vet-tool-card .vtc-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+  }
+  #vet-tool-card .vtc-badge.green {
+    background: #10b981;
+    border-color: #10b981;
+  }
+  #vet-tool-card .vtc-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  #vet-tool-card .vtc-sub {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #e0e7ff;
+    line-height: 1.45;
+  }
+  #vet-tool-card .vtc-body {
+    padding: 18px 20px 20px;
+  }
+  #vet-tool-card .vtc-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  #vet-tool-card .vtc-stat {
+    background: #f8f9fe;
+    border: 1px solid #e5e7f3;
+    border-radius: 12px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  #vet-tool-card .vtc-stat strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: #4c1d95;
+  }
+  #vet-tool-card .vtc-stat span {
+    font-size: 11px;
+    color: #64748b;
+  }
+  #vet-tool-card .vtc-list {
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.65;
+  }
+  #vet-tool-card .vtc-actions {
+    display: flex;
+    gap: 10px;
+  }
+  #vet-tool-card .vtc-btn-primary {
+    flex: 1;
+    border: none;
+    cursor: pointer;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(90deg, #7c3aed 0%, #4f46e5 100%);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+    transition: opacity 0.15s ease;
+  }
+  #vet-tool-card .vtc-btn-primary:hover { opacity: 0.93; }
+  #vet-tool-card .vtc-btn-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #1e1b4b;
+    background: #eef0fb;
+    border: 1px solid #dbe0f5;
+  }
+
+  /* Full-Viewport Responsive App Modal (Auto Mobile / Tablet / Desktop) */
+  #vet-app-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: #0f172a;
+    flex-direction: column;
+    width: 100vw;
+    height: 100dvh;
+  }
+  #vet-app-modal.open { display: flex; }
+  #vet-app-modal .vam-bar {
+    height: 48px;
+    padding: 0 12px;
+    background: #1d1a4b;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    flex-shrink: 0;
+  }
+  #vet-app-modal .vam-title {
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #vet-app-modal .vam-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  #vet-app-modal .vam-btn {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  #vet-app-modal .vam-btn.active {
+    background: #7c3aed;
+    border-color: #7c3aed;
+  }
+  #vet-app-modal .vam-btn.close {
+    background: #e11d48;
+    border-color: #e11d48;
+  }
+  #vet-app-modal .vam-stage {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    background: #0b1020;
+    overflow: hidden;
+  }
+  #vet-app-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: #ffffff;
+    transition: width 0.2s ease;
+  }
+  @media (max-width: 900px) {
+    #vet-app-modal .vam-device-only { display: none; }
+  }
+</style>
+
+<div id="vet-tool-card">
+  <div class="vtc-hero">
+    <div class="vtc-badges">
+      <span class="vtc-badge green">LIVE APP</span>
+      <span class="vtc-badge">🎓 4th &amp; 5th Level</span>
+      <span class="vtc-badge">🏔️ Gandaki Syllabus</span>
+    </div>
+    <h3 class="vtc-title">🩺 Veterinary Loksewa 30-Day Master</h3>
+    <p class="vtc-sub">Complete 30-Day Study Plan, 1,000 Predicted MCQs, 113 Real Visual Photos &amp; Official 50-Q Mock Exam.</p>
+  </div>
+  <div class="vtc-body">
+    <div class="vtc-stats">
+      <div class="vtc-stat"><strong>2,829</strong><span>Total MCQs</span></div>
+      <div class="vtc-stat"><strong>113</strong><span>Real Photos</span></div>
+      <div class="vtc-stat"><strong>30 Days</strong><span>Study + Rev</span></div>
+    </div>
+    <ul class="vtc-list">
+      <li>✅ Day 1–30 Core, Unit Revision &amp; Official Mocks</li>
+      <li>✅ Gandaki 5th Level Syllabus + Rapid Revision Sheets</li>
+      <li>✅ Auto-Resume Progress &amp; -20% Accuracy Calculator</li>
+    </ul>
+    <div class="vtc-actions">
+      <button type="button" class="vtc-btn-primary" onclick="openVetLoksewaApp()">🚀 View App</button>
+      <a class="vtc-btn-link" href="https://bijay356.github.io/VetLoksewa-30Day-Master/" target="_blank" rel="noopener">↗ Full Tab</a>
+    </div>
+  </div>
+</div>
+
+<!-- Fullscreen Device-Adaptive App Modal -->
+<div id="vet-app-modal" aria-hidden="true">
+  <div class="vam-bar">
+    <div class="vam-title">🩺 Veterinary Loksewa 30-Day Master</div>
+    <div class="vam-controls">
+      <a class="vam-btn" href="https://bijay356.github.io/VetLoksewa-30Day-Master/" target="_blank" rel="noopener">↗ New Tab</a>
+      <button type="button" class="vam-btn close" onclick="closeVetLoksewaApp()">✕ Close</button>
+    </div>
+  </div>
+  <div class="vam-stage">
+    <iframe id="vet-app-iframe" data-src="https://bijay356.github.io/VetLoksewa-30Day-Master/" title="Veterinary Loksewa 30-Day Master" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+  function openVetLoksewaApp() {
+    var modal = document.getElementById('vet-app-modal');
+    var frame = document.getElementById('vet-app-iframe');
+    if (!frame.src) frame.src = frame.getAttribute('data-src');
+    frame.style.width = '100%';
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeVetLoksewaApp() {
+    var modal = document.getElementById('vet-app-modal');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeVetLoksewaApp();
+  });
+</script>
