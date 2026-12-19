@@ -1294,7 +1294,7 @@ body { font-family: 'Segoe UI', 'Noto Sans Devanagari', 'Nirmala UI', system-ui,
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-1">
                 <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${topBadgeCls}">Day ${d.day}</span>
-                ${best ? `<span class="w-4 h-4 rounded-full bg-emerald-500 text-white text-[10px] font-bold flex items-center justify-center">✓</span>` : unlocked ? `<span class="text-[10px] font-semibold text-[var(--muted-foreground)]">${d.count}Q</span>` : `<span class="text-[11px]">🔒</span>`}
+                ${best ? `<span class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 text-[10px] font-extrabold">✓ ${best.accuracy}%</span>` : unlocked ? `<span class="text-[10px] font-semibold text-[var(--muted-foreground)]">${d.count}Q</span>` : `<span class="text-[11px]">🔒</span>`}
               </div>
               <div class="h-14 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--content)] relative">
                 ${cover ? `<img src="${cover.img}" alt="${esc(meta.short)}" loading="lazy" class="real-img w-full h-full" />` : ''}
@@ -1303,14 +1303,10 @@ body { font-family: 'Segoe UI', 'Noto Sans Devanagari', 'Nirmala UI', system-ui,
               <div class="text-[11px] font-bold leading-tight text-[var(--foreground)] line-clamp-2 min-h-[1.75rem]">${esc(meta.short)}</div>
             </div>
 
-            ${best ? `
-              <div class="px-1.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-center text-[10px] font-bold text-emerald-600">
-                ✓ ${best.accuracy}%
-              </div>
-            ` : unlocked ? `
-              <div class="grid grid-cols-[1fr_auto] gap-1">
-                <button onclick="event.stopPropagation();openStudy(${d.day});" class="px-1.5 py-1 rounded-md text-[10px] font-bold ${isCurrent ? 'grad-purple text-white' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">▶ Read</button>
-                <button onclick="event.stopPropagation();openQuizSetup(${d.day});" title="Play Day ${d.day} Quiz" class="px-1.5 py-1 rounded-md text-[10px] font-bold bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)]">🎯</button>
+            ${unlocked ? `
+              <div class="grid grid-cols-2 gap-1.5">
+                <button onclick="event.stopPropagation();openStudy(${d.day});" class="py-1.5 px-1 rounded-lg text-[11px] font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:border-[var(--primary)] text-center">📖 Read</button>
+                <button onclick="event.stopPropagation();openQuizSetup(${d.day});" class="py-1.5 px-1 rounded-lg text-[11px] font-bold ${best ? 'bg-emerald-600 text-white' : 'grad-purple text-white'} shadow-sm hover:opacity-95 text-center">🎯 Quiz</button>
               </div>
             ` : `
               <div class="px-1.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-center text-[10px] font-semibold text-[var(--muted-foreground)]">
