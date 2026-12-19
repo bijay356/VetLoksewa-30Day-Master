@@ -94,15 +94,15 @@ body { font-family: 'Segoe UI', 'Noto Sans Devanagari', 'Nirmala UI', system-ui,
 
   <div class="flex min-h-screen">
     <!-- ==================== LEFT SIDEBAR ==================== -->
-    <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 h-[100dvh] w-64 shrink-0 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 overflow-y-auto">
-      <div class="p-3.5 space-y-3">
+    <aside id="sidebar" class="app-sidebar fixed inset-y-0 left-0 z-50 h-[100dvh] w-60 shrink-0 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 overflow-y-auto lg:overflow-hidden">
+      <div class="p-3 space-y-2">
         <!-- Brand -->
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome();toggleMobileSidebar(false);">
-            <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-xl shadow-inner shrink-0">🩺</div>
+            <div class="w-8 h-8 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center text-base shrink-0">🩺</div>
             <div class="min-w-0">
-              <div class="font-extrabold text-base leading-tight text-white tracking-tight">Veterinary<br/>Loksewa</div>
-              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white grad-purple">30-Day Master</span>
+              <div class="font-extrabold text-base leading-tight text-white tracking-tight">Vet Loksewa</div>
+              <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold text-white grad-purple">30-Day Master</span>
             </div>
           </div>
           <button onclick="toggleMobileSidebar(false)" class="lg:hidden text-white/75 hover:text-white px-2 py-1 text-sm">✕</button>
@@ -112,46 +112,14 @@ body { font-family: 'Segoe UI', 'Noto Sans Devanagari', 'Nirmala UI', system-ui,
         <nav id="sidebar-nav" class="space-y-0.5 text-sm font-medium"></nav>
       </div>
 
-      <!-- Scenic Himalayan Farm Silhouette Footer -->
-      <div class="relative pt-4 overflow-hidden select-none">
-        <div class="px-4 pb-2 text-[11px] text-indigo-200/80 flex items-center justify-between">
-          <span>🏔️ Nepal Vet Prep</span>
-          <span id="sb-days-badge" class="font-bold text-emerald-300">0/30 दिन</span>
-        </div>
-        <svg viewBox="0 0 260 95" class="w-full h-16 block" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#312e81" stop-opacity="0"/>
-              <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.45"/>
-            </linearGradient>
-            <linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#15803d"/>
-              <stop offset="100%" stop-color="#052e16"/>
-            </linearGradient>
-          </defs>
-          <rect width="260" height="95" fill="url(#skyG)"/>
-          <!-- Snow peaks -->
-          <polygon points="10,75 68,18 122,75" fill="#4338ca" opacity="0.65"/>
-          <polygon points="68,18 54,36 66,33 74,40 82,34" fill="#e0e7ff" opacity="0.9"/>
-          <polygon points="95,78 168,10 245,78" fill="#3730a3" opacity="0.8"/>
-          <polygon points="168,10 148,34 162,29 175,38 188,30" fill="#f8fafc" opacity="0.95"/>
-          <!-- Green pasture -->
-          <path d="M0,72 Q70,56 140,68 T260,64 L260,95 L0,95 Z" fill="url(#hillG)"/>
-          <!-- Barn & Cow silhouette -->
-          <rect x="20" y="54" width="28" height="20" rx="2" fill="#1e1b4b"/>
-          <polygon points="16,55 34,42 52,55" fill="#312e81"/>
-          <rect x="30" y="62" width="8" height="12" fill="#fde047" opacity="0.85"/>
-          <ellipse cx="105" cy="73" rx="14" ry="8" fill="#0f172a"/>
-          <circle cx="120" cy="69" r="5" fill="#0f172a"/>
-          <rect x="95" y="78" width="3" height="9" fill="#0f172a"/>
-          <rect x="103" y="78" width="3" height="9" fill="#0f172a"/>
-          <rect x="111" y="78" width="3" height="9" fill="#0f172a"/>
-        </svg>
+      <div class="px-3 py-2 border-t border-white/10 text-[11px] text-indigo-200/80 flex items-center justify-between">
+        <span>🏔️ Nepal Vet Prep</span>
+        <span id="sb-days-badge" class="font-bold text-emerald-300">0/30 दिन</span>
       </div>
     </aside>
 
     <!-- ==================== RIGHT CONTENT SHELL ==================== -->
-    <div class="flex-1 min-w-0 flex flex-col lg:pl-64">
+    <div class="flex-1 min-w-0 flex flex-col lg:pl-60">
       <!-- Top Bar -->
       <header class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] px-3 sm:px-5 py-2.5">
         <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-2.5">
@@ -652,10 +620,10 @@ body { font-family: 'Segoe UI', 'Noto Sans Devanagari', 'Nirmala UI', system-ui,
       const navEl = document.getElementById("sidebar-nav");
       if (navEl) {
         navEl.innerHTML = navItems.map(it => `
-          <button onclick="${it.fn};toggleMobileSidebar(false);" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left transition-all ${isMatch(it.key) ? 'nav-active font-bold' : 'text-indigo-100/85 hover:bg-white/10 hover:text-white'}">
+          <button onclick="${it.fn};toggleMobileSidebar(false);" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left transition-all ${isMatch(it.key) ? 'nav-active font-bold' : 'text-indigo-100/85 hover:bg-white/10 hover:text-white'}">
             <span class="flex items-center gap-2.5 min-w-0">
               <span class="text-base shrink-0">${it.icon}</span>
-              <span class="truncate text-[13px]">${it.label}</span>
+              <span class="truncate text-[12px]">${it.label}</span>
             </span>
             ${it.badge ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-500 text-white shrink-0">${it.badge}</span>` : ''}
           </button>
@@ -1297,29 +1265,17 @@ body { font-family: 'Segoe UI', 'Noto Sans Devanagari', 'Nirmala UI', system-ui,
     // ==================== HOME: 3-COLUMN VISUAL DASHBOARD ====================
     let homePhaseFilter = 0;
     function renderHome() {
-      const st = MASTER_DATA.stats;
       const doneDays = Object.keys(state.dayBest).length;
       const overallPct = Math.round((doneDays / 30) * 100);
-      const studiedTotal = Object.keys(state.studied).length;
       const mistakeCount = Object.keys(state.mistakes).length;
       const picCnt = Object.keys(MASTER_DATA.media || {}).length;
-      const bests = Object.values(state.dayBest);
-      const avgAcc = bests.length ? (bests.reduce((a, b) => a + b.accuracy, 0) / bests.length).toFixed(1) : "—";
-      const totalPracticed = bests.reduce((a, b) => a + b.correct + b.wrong, 0) + studiedTotal;
       const activeDay = Math.min(state.unlockedDay, 30);
 
-      // Real photos for hero visual collage
-      const heroCow = getMedia("jersey");
-      const heroGoat = getMedia("boer_goat");
-      const heroPoultry = getMedia("broiler_poultry");
-
-      // 30-Day 5x2 Photo Card Grid
       const visibleDays = homePhaseFilter === 0 ? MASTER_DATA.days : MASTER_DATA.days.filter(d => d.phase === homePhaseFilter);
       const dayCardsHtml = visibleDays.map(d => {
         const meta = DAY_META[d.day - 1];
         const unlocked = isDayUnlocked(d.day);
         const best = state.dayBest[d.day];
-        const studiedCnt = d.questions.filter(q => state.studied[q.id]).length;
         const isCurrent = unlocked && !best && d.day === activeDay;
         const cover = getMedia(meta.cover);
 
@@ -1334,30 +1290,30 @@ body { font-family: 'Segoe UI', 'Noto Sans Devanagari', 'Nirmala UI', system-ui,
         const clickAction = unlocked ? `onclick="openStudy(${d.day})"` : "";
 
         return `
-          <div ${clickAction} class="card-elev rounded-2xl bg-[var(--card)] border ${isCurrent ? 'day-card-active' : best ? 'border-emerald-400/70' : 'border-[var(--border)]'} p-2.5 flex flex-col justify-between gap-2 transition-all ${unlocked ? 'cursor-pointer hover:-translate-y-0.5' : 'opacity-70'}">
-            <div class="space-y-2">
+          <div ${clickAction} class="card-elev rounded-xl bg-[var(--card)] border ${isCurrent ? 'day-card-active' : best ? 'border-emerald-400/70' : 'border-[var(--border)]'} p-2 flex flex-col justify-between gap-1.5 transition-all ${unlocked ? 'cursor-pointer hover:-translate-y-0.5' : 'opacity-70'}">
+            <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-1">
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${topBadgeCls}">Day ${d.day}</span>
-                ${best ? `<span class="w-5 h-5 rounded-full bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center">✓</span>` : unlocked ? `<span class="text-[11px] font-semibold text-[var(--muted-foreground)]">${d.count} Qs</span>` : `<span class="text-xs">🔒</span>`}
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold ${topBadgeCls}">Day ${d.day}</span>
+                ${best ? `<span class="w-4 h-4 rounded-full bg-emerald-500 text-white text-[10px] font-bold flex items-center justify-center">✓</span>` : unlocked ? `<span class="text-[10px] font-semibold text-[var(--muted-foreground)]">${d.count}Q</span>` : `<span class="text-[11px]">🔒</span>`}
               </div>
-              <div class="h-20 rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--content)] relative">
-                ${cover ? `<img src="${cover.img}" alt="${esc(meta.title)}" loading="lazy" class="real-img w-full h-full" />` : ''}
-                ${!unlocked ? `<div class="absolute inset-0 bg-slate-900/35 flex items-center justify-center text-white text-lg">🔒</div>` : ''}
+              <div class="h-14 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--content)] relative">
+                ${cover ? `<img src="${cover.img}" alt="${esc(meta.short)}" loading="lazy" class="real-img w-full h-full" />` : ''}
+                ${!unlocked ? `<div class="absolute inset-0 bg-slate-900/35 flex items-center justify-center text-white text-sm">🔒</div>` : ''}
               </div>
-              <div class="text-xs font-bold leading-snug text-[var(--foreground)] line-clamp-2 min-h-[2rem]">${esc(meta.title)}</div>
+              <div class="text-[11px] font-bold leading-tight text-[var(--foreground)] line-clamp-2 min-h-[1.75rem]">${esc(meta.short)}</div>
             </div>
 
             ${best ? `
-              <div class="px-2 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-center text-[11px] font-bold text-emerald-600">
-                ✓ ${best.correct}/${d.count} (${best.accuracy}%)
+              <div class="px-1.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-center text-[10px] font-bold text-emerald-600">
+                ✓ ${best.accuracy}%
               </div>
             ` : unlocked ? `
               <div class="grid grid-cols-[1fr_auto] gap-1">
-                <button onclick="event.stopPropagation();openStudy(${d.day});" class="px-2 py-1.5 rounded-lg text-[11px] font-bold ${isCurrent ? 'grad-purple text-white' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">▶ अध्ययन सुरु</button>
-                <button onclick="event.stopPropagation();openQuizSetup(${d.day});" title="Play Day ${d.day} Quiz" class="px-2 py-1.5 rounded-lg text-[11px] font-bold bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)]">🎯</button>
+                <button onclick="event.stopPropagation();openStudy(${d.day});" class="px-1.5 py-1 rounded-md text-[10px] font-bold ${isCurrent ? 'grad-purple text-white' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">▶ Read</button>
+                <button onclick="event.stopPropagation();openQuizSetup(${d.day});" title="Play Day ${d.day} Quiz" class="px-1.5 py-1 rounded-md text-[10px] font-bold bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)]">🎯</button>
               </div>
             ` : `
-              <div class="px-2 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-center text-[11px] font-semibold text-[var(--muted-foreground)]">
+              <div class="px-1.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-center text-[10px] font-semibold text-[var(--muted-foreground)]">
                 🔒 Locked
               </div>
             `}
@@ -1365,255 +1321,87 @@ body { font-family: 'Segoe UI', 'Noto Sans Devanagari', 'Nirmala UI', system-ui,
         `;
       }).join("");
 
-      // Right-column Overall Progress SVG ring
-      const circ = 2 * Math.PI * 38;
-      const offset = circ * (1 - overallPct / 100);
-
-      const goalsList = [
-        "📖 विषय अध्ययन (Read & Photos)",
-        "✍️ MCQ अभ्यास (Play Day Quiz)",
-        "🔄 गल्ती पुनरावृत्ति (Mistakes)",
-        "🎯 दैनिक आत्म-मूल्याङ्कन (≥75%)"
-      ];
-
       document.getElementById("app").innerHTML = `
-        <div class="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-4 items-start">
-          <!-- CENTER COLUMN -->
-          <div class="space-y-4 min-w-0">
-            ${(state.savedQuiz || (state.lastActivity && state.lastActivity.type !== 'home')) ? `
-              <div class="card-elev rounded-2xl bg-[var(--card)] border-2 border-[var(--primary)]/50 p-3.5 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-9 h-9 rounded-xl grad-purple text-white flex items-center justify-center text-base shrink-0">▶</span>
-                  <div class="min-w-0">
-                    <div class="text-[11px] font-bold uppercase text-[var(--primary)]">${state.savedQuiz ? '⏱ Unfinished Quiz Saved' : '📌 Continue Where You Left Off'}</div>
-                    <div class="text-xs sm:text-sm font-extrabold truncate">${esc(state.savedQuiz ? `${state.savedQuiz.title} • Q.${(state.savedQuiz.idx||0)+1}/${state.savedQuiz.qIds.length}` : state.lastActivity.label)}</div>
-                  </div>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  ${state.savedQuiz ? `<button onclick="clearSavedQuiz();renderHome();" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--muted-foreground)] hover:underline">Discard</button>` : ''}
-                  <button onclick="resumeLastActivity(false)" class="px-4 py-2 rounded-xl text-xs font-bold text-white grad-purple shadow">▶ Resume Now</button>
+        <div class="space-y-3.5">
+          ${(state.savedQuiz || (state.lastActivity && state.lastActivity.type !== 'home')) ? `
+            <div class="card-elev rounded-xl bg-[var(--card)] border-2 border-[var(--primary)]/50 p-3 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-lg grad-purple text-white flex items-center justify-center text-sm shrink-0">▶</span>
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold uppercase text-[var(--primary)]">${state.savedQuiz ? '⏱ Unfinished Quiz Saved' : '📌 Continue Where You Left Off'}</div>
+                  <div class="text-xs font-extrabold truncate">${esc(state.savedQuiz ? `${state.savedQuiz.title} • Q.${(state.savedQuiz.idx||0)+1}/${state.savedQuiz.qIds.length}` : state.lastActivity.label)}</div>
                 </div>
               </div>
-            ` : ''}
-            <!-- Hero Banner -->
-            <div class="hero-banner card-elev rounded-2xl border border-[var(--border)] p-4 sm:p-5 relative overflow-hidden">
-              <div class="grid grid-cols-1 md:grid-cols-[1fr_250px] gap-4 items-center relative z-10">
-                <div class="space-y-2.5">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-1 rounded-full text-xs font-bold text-white grad-purple shadow-sm">🎓 ४थ &amp; ५थ तह (Loksewa)</span>
-                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/80 text-slate-800 border border-slate-200/80">🖼️ ${picCnt} Real Photos Offline</span>
-                  </div>
-                  <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                    Veterinary Loksewa<br/>30-Day Master
-                  </h1>
-                  <p class="text-xs sm:text-sm font-semibold text-slate-700">
-                    पूर्ण पाठ्यक्रम • दृश्य सामग्री • MCQ अभ्यास • पुनरावृत्ति
-                  </p>
-                  <div class="flex flex-wrap gap-2 pt-1">
-                    <button onclick="openPredicted('ALL')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white grad-purple shadow hover:opacity-95">🔥 पौष ९ अति सम्भावित (1000 Qs)</button>
-                    <button onclick="startGandakiOfficialMock()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm hover:bg-emerald-700">🎯 गण्डकी 50-Q Mock (45 min)</button>
-                    <button onclick="openRevision('gandaki')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 border border-slate-200 shadow-sm hover:bg-slate-50">⚡ Rapid Revision</button>
-                  </div>
-                </div>
+              <div class="flex items-center gap-2 shrink-0">
+                ${state.savedQuiz ? `<button onclick="clearSavedQuiz();renderHome();" class="px-2 py-1 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] hover:underline">Discard</button>` : ''}
+                <button onclick="resumeLastActivity(false)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white grad-purple shadow">▶ Resume</button>
+              </div>
+            </div>
+          ` : ''}
 
-                <!-- Hero Right Visual Collage + Checklist -->
-                <div class="hidden md:grid grid-cols-2 gap-2">
-                  <div class="space-y-2">
-                    ${heroCow ? `<img src="${heroCow.img}" alt="Cattle" class="real-img w-full h-20 rounded-xl border-2 border-white shadow-md" />` : ''}
-                    <div class="grid grid-cols-2 gap-1.5">
-                      ${heroGoat ? `<img src="${heroGoat.img}" alt="Goat" class="real-img w-full h-14 rounded-lg border-2 border-white shadow" />` : ''}
-                      ${heroPoultry ? `<img src="${heroPoultry.img}" alt="Poultry" class="real-img w-full h-14 rounded-lg border-2 border-white shadow" />` : ''}
-                    </div>
-                  </div>
-                  <div class="rounded-xl bg-white/95 border border-slate-200 p-2.5 shadow-md flex flex-col justify-center space-y-1.5 text-[11px] font-bold text-slate-800">
-                    <div class="flex items-center gap-1.5"><span class="text-emerald-600">☑</span> अध्ययन (Read)</div>
-                    <div class="flex items-center gap-1.5"><span class="text-emerald-600">☑</span> अभ्यास (MCQ)</div>
-                    <div class="flex items-center gap-1.5"><span class="text-emerald-600">☑</span> पुनरावृत्ति</div>
-                    <div class="flex items-center gap-1.5"><span class="text-emerald-600">☑</span> आत्म-मूल्याङ्कन</div>
+          <!-- Compact Full-Width 30-Day Study Plan -->
+          <div class="card-elev rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm sm:text-base font-extrabold flex items-center gap-1.5">📅 ३०-दिने अध्ययन योजना <span class="text-xs font-semibold text-[var(--muted-foreground)]">(30-Day Study Plan)</span></h2>
+                <p class="text-[11px] text-[var(--muted-foreground)]">Step 1: Read with Verified Answers &amp; Real Photos → Step 2: Play Quiz → Unlock Next Day</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="text-right">
+                  <div class="text-[11px] font-bold">प्रगति: ${doneDays} / 30 दिन</div>
+                  <div class="w-28 h-1.5 rounded-full bg-[var(--content)] overflow-hidden mt-0.5 border border-[var(--border)]">
+                    <div class="h-full grad-purple rounded-full" style="width:${overallPct}%"></div>
                   </div>
                 </div>
+                <span class="text-xs font-extrabold text-[var(--primary)]">${overallPct}%</span>
               </div>
             </div>
 
-            <!-- 4 Key Metric Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <div class="card-elev rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-600 flex items-center justify-center text-lg shrink-0">📖</div>
-                <div class="min-w-0">
-                  <div class="text-lg font-extrabold leading-tight">${st.unique_total.toLocaleString()}</div>
-                  <div class="text-[11px] text-[var(--muted-foreground)] truncate">कुल प्रश्न (Duplicate हटाइएको)</div>
-                </div>
-              </div>
-              <div class="card-elev rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 flex items-center justify-center text-lg shrink-0">📅</div>
-                <div class="min-w-0">
-                  <div class="text-lg font-extrabold leading-tight">30 दिन</div>
-                  <div class="text-[11px] text-[var(--muted-foreground)] truncate">संगठित अध्ययन योजना</div>
-                </div>
-              </div>
-              <div class="card-elev rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-600 flex items-center justify-center text-lg shrink-0">🎯</div>
-                <div class="min-w-0">
-                  <div class="text-lg font-extrabold leading-tight">+2 / -0.4</div>
-                  <div class="text-[11px] text-[var(--muted-foreground)] truncate">Loksewa Marking</div>
-                </div>
-              </div>
-              <div class="card-elev rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center text-lg shrink-0">👑</div>
-                <div class="min-w-0">
-                  <div class="text-base font-extrabold leading-tight">4th &amp; 5th</div>
-                  <div class="text-[11px] text-[var(--muted-foreground)] truncate">पूरै Paper-I पाठ्यक्रम</div>
-                </div>
-              </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto pill-scroll pb-0.5">
+              ${[
+                [0, "All 30 Days"],
+                [1, "📘 Core (1–20)"],
+                [2, "🔄 Revision (21–26)"],
+                [3, "🏆 Mocks (27–30)"]
+              ].map(([ph, lbl]) => `
+                <button onclick="homePhaseFilter=${ph};renderHome();" class="px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap border ${homePhaseFilter === ph ? 'grad-purple text-white border-transparent' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]'}">${lbl}</button>
+              `).join("")}
             </div>
 
-            <!-- 30-Day Study Plan Panel (5x2 Grid) -->
-            <div class="card-elev rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3.5">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">📅 ३०-दिने अध्ययन योजना <span class="text-xs font-semibold text-[var(--muted-foreground)]">(Study Plan)</span></h2>
-                  <p class="text-xs text-[var(--muted-foreground)]">Step 1: पहिले उत्तर र वास्तविक तस्बिरसहित पढ्नुहोस् → Step 2: तिनै प्रश्नमा Quiz खेलेर Accuracy निकाल्नुहोस्।</p>
-                </div>
-                <div class="flex items-center gap-2.5">
-                  <div class="text-right">
-                    <div class="text-xs font-bold">सम्पूर्ण प्रगति: ${doneDays} / 30 दिन</div>
-                    <div class="w-32 h-2 rounded-full bg-[var(--content)] overflow-hidden mt-1 border border-[var(--border)]">
-                      <div class="h-full grad-purple rounded-full" style="width:${overallPct}%"></div>
-                    </div>
-                  </div>
-                  <span class="text-sm font-extrabold text-[var(--primary)]">${overallPct}%</span>
-                </div>
-              </div>
-
-              <div class="flex items-center gap-1.5 overflow-x-auto pill-scroll pb-1">
-                ${[
-                  [0, "All 30 Days"],
-                  [1, "📘 Phase 1: Core (Days 1–20)"],
-                  [2, "🔄 Phase 2: Unit Revision (Days 21–26)"],
-                  [3, "🏆 Phase 3: Final Mocks (Days 27–30)"]
-                ].map(([ph, lbl]) => `
-                  <button onclick="homePhaseFilter=${ph};renderHome();" class="px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap border ${homePhaseFilter === ph ? 'grad-purple text-white border-transparent' : 'bg-[var(--content)] text-[var(--muted-foreground)] border-[var(--border)]'}">${lbl}</button>
-                `).join("")}
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-                ${dayCardsHtml}
-              </div>
-            </div>
-
-            <!-- Bottom 4 Vibrant Action Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <div onclick="openTopics()" class="cursor-pointer grad-purple rounded-2xl p-4 text-white shadow-md hover:opacity-95 transition-opacity flex flex-col justify-between gap-3">
-                <div class="flex items-start gap-2.5">
-                  <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0">🎯</span>
-                  <div>
-                    <div class="font-extrabold text-sm">MCQ अभ्यास</div>
-                    <div class="text-[11px] text-white/85 leading-snug mt-0.5">विषयगत प्रश्न, उत्तर र व्याख्यासहित</div>
-                  </div>
-                </div>
-                <div class="px-3 py-1.5 rounded-full bg-white/20 text-center text-xs font-bold">▶ अभ्यास सुरु</div>
-              </div>
-
-              <div onclick="openAtlas(0)" class="cursor-pointer grad-sky rounded-2xl p-4 text-white shadow-md hover:opacity-95 transition-opacity flex flex-col justify-between gap-3">
-                <div class="flex items-start gap-2.5">
-                  <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0">🖼️</span>
-                  <div>
-                    <div class="font-extrabold text-sm">Visual Atlas</div>
-                    <div class="text-[11px] text-white/85 leading-snug mt-0.5">${picCnt} वास्तविक तस्बिर र याद गर्ने तथ्य</div>
-                  </div>
-                </div>
-                <div class="px-3 py-1.5 rounded-full bg-white/20 text-center text-xs font-bold">▶ चित्र हेर्नुहोस्</div>
-              </div>
-
-              <div onclick="openMistakes()" class="cursor-pointer grad-coral rounded-2xl p-4 text-white shadow-md hover:opacity-95 transition-opacity flex flex-col justify-between gap-3">
-                <div class="flex items-start gap-2.5">
-                  <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0">⚠️</span>
-                  <div>
-                    <div class="font-extrabold text-sm">गल्ती समीक्षा</div>
-                    <div class="text-[11px] text-white/85 leading-snug mt-0.5">गलत भएका ${mistakeCount} प्रश्नको पुनरावृत्ति</div>
-                  </div>
-                </div>
-                <div class="px-3 py-1.5 rounded-full bg-white/20 text-center text-xs font-bold">▶ समीक्षा गर्नुहोस्</div>
-              </div>
-
-              <div onclick="startGandakiOfficialMock()" class="cursor-pointer grad-teal rounded-2xl p-4 text-white shadow-md hover:opacity-95 transition-opacity flex flex-col justify-between gap-3">
-                <div class="flex items-start gap-2.5">
-                  <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0">⏱️</span>
-                  <div>
-                    <div class="font-extrabold text-sm">मक टेस्ट (Mock)</div>
-                    <div class="text-[11px] text-white/85 leading-snug mt-0.5">Loksewa ढाँचामा ५० प्रश्न अभ्यास</div>
-                  </div>
-                </div>
-                <div class="px-3 py-1.5 rounded-full bg-white/20 text-center text-xs font-bold">▶ टेस्ट सुरु</div>
-              </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-2">
+              ${dayCardsHtml}
             </div>
           </div>
 
-          <!-- RIGHT SIDEBAR PANEL -->
-          <div class="space-y-4">
-            <!-- Today's Goal Card -->
-            <div class="card-elev rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-600 flex items-center justify-center text-base">📅</div>
-                <div>
-                  <div class="font-extrabold text-sm">आजको लक्ष्य (Day ${activeDay})</div>
-                  <div class="text-[11px] text-[var(--muted-foreground)]">${esc(DAY_META[activeDay - 1].short)}</div>
-                </div>
+          <!-- Bottom 4 Compact Quick-Action Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <div onclick="openPredicted('ALL')" class="cursor-pointer grad-purple rounded-xl p-3 text-white shadow-sm hover:opacity-95 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-extrabold text-xs sm:text-sm truncate">🔥 1000 Predicted</div>
+                <div class="text-[10px] text-white/85 truncate">Gandaki Poush 9 Bank</div>
               </div>
-              <div class="space-y-2">
-                ${goalsList.map((g, idx) => {
-                  const chk = !!state.dailyGoals[`${activeDay}_${idx}`];
-                  return `
-                    <label onclick="toggleDailyGoal(${activeDay}, ${idx})" class="flex items-center gap-2.5 p-2 rounded-xl bg-[var(--content)] border border-[var(--border)] cursor-pointer text-xs ${chk ? 'line-through text-[var(--muted-foreground)]' : 'font-medium text-[var(--foreground)]'}">
-                      <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold border ${chk ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-[var(--card)] border-[var(--border)]'}">${chk ? '✓' : ''}</span>
-                      <span>${g}</span>
-                    </label>
-                  `;
-                }).join("")}
-              </div>
-              <button onclick="openStudy(${activeDay})" class="w-full py-2.5 rounded-xl text-xs font-bold text-white grad-purple shadow hover:opacity-95">▶ Day ${activeDay} अध्ययन सुरु गर्नुहोस्</button>
+              <span class="text-base shrink-0">→</span>
             </div>
-
-            <!-- Overall Progress Card -->
-            <div class="card-elev rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
-              <div class="font-extrabold text-sm flex items-center gap-2">📊 समग्र प्रगति <span class="text-xs font-normal text-[var(--muted-foreground)]">(Progress)</span></div>
-              <div class="flex items-center gap-3.5">
-                <svg width="92" height="92" viewBox="0 0 92 92" class="shrink-0">
-                  <circle cx="46" cy="46" r="38" fill="none" stroke="var(--content)" stroke-width="9"></circle>
-                  <circle cx="46" cy="46" r="38" fill="none" stroke="#16a34a" stroke-width="9" stroke-linecap="round"
-                    stroke-dasharray="${circ}" stroke-dashoffset="${offset}" transform="rotate(-90 46 46)" class="ring-anim"></circle>
-                  <text x="46" y="44" text-anchor="middle" fill="var(--foreground)" font-size="16" font-weight="800">${overallPct}%</text>
-                  <text x="46" y="58" text-anchor="middle" fill="var(--muted-foreground)" font-size="10">${doneDays}/30 दिन</text>
-                </svg>
-                <div class="flex-1 space-y-1.5 text-xs">
-                  <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">सम्पन्न दिन</span><strong>${doneDays}</strong></div>
-                  <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">अभ्यास प्रश्न</span><strong>${totalPracticed}</strong></div>
-                  <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">सही उत्तर (%)</span><strong class="text-[var(--success)]">${avgAcc === '—' ? '—' : avgAcc + '%'}</strong></div>
-                  <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">गल्ती (Mistakes)</span><strong class="text-[var(--error)]">${mistakeCount}</strong></div>
-                </div>
+            <div onclick="startGandakiOfficialMock()" class="cursor-pointer grad-teal rounded-xl p-3 text-white shadow-sm hover:opacity-95 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-extrabold text-xs sm:text-sm truncate">🎯 50-Q Mock</div>
+                <div class="text-[10px] text-white/85 truncate">Official 45-Min Pattern</div>
               </div>
+              <span class="text-base shrink-0">→</span>
             </div>
-
-            <!-- Quick Access Card -->
-            <div class="card-elev rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
-              <div class="font-extrabold text-sm flex items-center gap-2">⚡ द्रुत पहुँच <span class="text-xs font-normal text-[var(--muted-foreground)]">(Quick Access)</span></div>
-              <div class="grid grid-cols-2 gap-2">
-                <button onclick="openQuizSetup(${activeDay})" class="p-3 rounded-xl bg-violet-500/10 border border-violet-500/20 hover:border-violet-500 text-center space-y-1">
-                  <div class="text-xl">🎓</div>
-                  <div class="text-xs font-bold">MCQ अभ्यास</div>
-                </button>
-                <button onclick="openAtlas(0)" class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 hover:border-emerald-500 text-center space-y-1">
-                  <div class="text-xl">🖼️</div>
-                  <div class="text-xs font-bold">Visual Atlas</div>
-                </button>
-                <button onclick="openMistakes()" class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 hover:border-rose-500 text-center space-y-1">
-                  <div class="text-xl">⚠️</div>
-                  <div class="text-xs font-bold">गल्ती समीक्षा</div>
-                </button>
-                <button onclick="openProgress()" class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/20 hover:border-sky-500 text-center space-y-1">
-                  <div class="text-xl">📊</div>
-                  <div class="text-xs font-bold">प्रगति विवरण</div>
-                </button>
+            <div onclick="openAtlas(0)" class="cursor-pointer grad-sky rounded-xl p-3 text-white shadow-sm hover:opacity-95 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-extrabold text-xs sm:text-sm truncate">🖼️ Visual Atlas</div>
+                <div class="text-[10px] text-white/85 truncate">${picCnt} Real Photos</div>
               </div>
+              <span class="text-base shrink-0">→</span>
+            </div>
+            <div onclick="openMistakes()" class="cursor-pointer grad-coral rounded-xl p-3 text-white shadow-sm hover:opacity-95 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-extrabold text-xs sm:text-sm truncate">⚠️ Mistakes (${mistakeCount})</div>
+                <div class="text-[10px] text-white/85 truncate">Review Wrong Answers</div>
+              </div>
+              <span class="text-base shrink-0">→</span>
             </div>
           </div>
         </div>
