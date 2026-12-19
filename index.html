@@ -2482,10 +2482,9 @@ body { font-family: 'Segoe UI', 'Noto Sans Devanagari', 'Nirmala UI', system-ui,
 
     if (MASTER_DATA) {
       applyTheme();
+      currentView = { type: "home" };
       updateChrome();
-      if (!resumeLastActivity(true)) {
-        renderHome();
-      }
+      renderHome();
     } else {
       document.getElementById("app").innerHTML = `<div class="p-8 text-center text-sm text-[var(--error)]">Question bank not injected.</div>`;
     }
