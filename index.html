@@ -1313,7 +1313,7 @@ body { font-family: 'Segoe UI', 'Noto Sans Devanagari', 'Nirmala UI', system-ui,
       const heroGoat = getMedia("boer_goat");
       const heroPoultry = getMedia("broiler_poultry");
 
-      // 10-Day 5x2 Photo Card Grid
+      // 30-Day 5x2 Photo Card Grid
       const visibleDays = homePhaseFilter === 0 ? MASTER_DATA.days : MASTER_DATA.days.filter(d => d.phase === homePhaseFilter);
       const dayCardsHtml = visibleDays.map(d => {
         const meta = DAY_META[d.day - 1];
@@ -1467,7 +1467,7 @@ body { font-family: 'Segoe UI', 'Noto Sans Devanagari', 'Nirmala UI', system-ui,
               </div>
             </div>
 
-            <!-- 10-Day Study Plan Panel (5x2 Grid) -->
+            <!-- 30-Day Study Plan Panel (5x2 Grid) -->
             <div class="card-elev rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
