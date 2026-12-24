@@ -1,0 +1,16 @@
+{
+  "name": "Gandaki Special \u2014 Veterinary Loksewa 5th Level",
+  "short_name": "Gandaki Special",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1d1a4b",
+  "theme_color": "#1d1a4b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
